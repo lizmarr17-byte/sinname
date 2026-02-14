@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Para mi vida linda 💛</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --coral: #FF6B6B;
+      --yellow: #FFD93D;
+      --mint: #6BCB77;
+      --blue: #4D96FF;
+      --pink: #FF6FC8;
+      --cream: #FFF8F0;
+      --dark: #2D2D2D;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: var(--cream);
+      font-family: 'Nunito', sans-serif;
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* ── CONFETTI ── */
+    .confetti-container {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .confetti-piece {
+      position: absolute;
+      width: 10px; height: 10px;
+      opacity: 0;
+      animation: fall linear infinite;
+    }
+    .confetti-piece:nth-child(odd) { border-radius: 50%; }
+    @keyframes fall {
+      0%   { transform: translateY(-20px) rotate(0deg);   opacity: 1; }
+      100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 3rem 1.5rem;
+      background: linear-gradient(135deg, #FFF0F5 0%, #FFF8E1 50%, #F0FFF4 100%);
+      z-index: 1;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(255,107,107,0.12) 0%, transparent 70%);
+      top: -100px; left: -100px;
+      border-radius: 50%;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(77,150,255,0.10) 0%, transparent 70%);
+      bottom: -80px; right: -80px;
+      border-radius: 50%;
+    }
+
+    .hearts-row {
+      font-size: 2rem;
+      letter-spacing: 0.5rem;
+      margin-bottom: 1.5rem;
+      animation: heartbeat 1.5s ease-in-out infinite;
+    }
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50%       { transform: scale(1.15); }
+    }
+
+    .hero-tag {
+      background: var(--coral);
+      color: white;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.2rem;
+      text-transform: uppercase;
+      padding: 0.4rem 1.2rem;
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+      display: inline-block;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 8vw, 5.5rem);
+      line-height: 1.1;
+      color: var(--dark);
+      margin-bottom: 1rem;
+    }
+    .hero h1 span {
+      color: var(--coral);
+      font-style: italic;
+    }
+
+    .hero-message {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: #666;
+      max-width: 540px;
+      line-height: 1.8;
+      font-style: italic;
+      margin-bottom: 2.5rem;
+      padding: 1.5rem 2rem;
+      background: white;
+      border-radius: 1.5rem;
+      border-left: 4px solid var(--coral);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    }
+
+    .scroll-hint {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: #aaa;
+      font-size: 0.85rem;
+      animation: bounce 2s ease-in-out infinite;
+    }
+    .scroll-hint span { font-size: 1.5rem; }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(8px); }
+    }
+
+    /* ── MUSIC PLAYER ── */
+    .music-bar {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: white;
+      border-radius: 999px;
+      padding: 0.6rem 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+      z-index: 1000;
+      font-size: 0.85rem;
+      color: var(--dark);
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s;
+      white-space: nowrap;
+    }
+    .music-bar:hover { transform: translateX(-50%) scale(1.04); }
+    .music-icon {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, var(--coral), var(--pink));
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: white;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .music-wave {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      height: 20px;
+    }
+    .music-wave span {
+      display: block;
+      width: 3px;
+      background: var(--coral);
+      border-radius: 2px;
+      animation: wave 0.8s ease-in-out infinite;
+    }
+    .music-wave span:nth-child(1) { height: 6px;  animation-delay: 0s; }
+    .music-wave span:nth-child(2) { height: 14px; animation-delay: 0.1s; }
+    .music-wave span:nth-child(3) { height: 10px; animation-delay: 0.2s; }
+    .music-wave span:nth-child(4) { height: 18px; animation-delay: 0.3s; }
+    .music-wave span:nth-child(5) { height: 8px;  animation-delay: 0.4s; }
+    .music-wave.paused span { animation-play-state: paused; }
+    @keyframes wave {
+      0%, 100% { transform: scaleY(1); }
+      50%       { transform: scaleY(0.3); }
+    }
+
+    /* hidden YouTube iframe */
+    #yt-player { display: none; }
+
+    /* ── ALBUM SECTION ── */
+    .album {
+      position: relative;
+      z-index: 1;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 6rem;
+    }
+
+    /* ── STORY BLOCK (text between photos) ── */
+    .story-block {
+      text-align: center;
+      padding: 3rem 1rem;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .story-block.visible { opacity: 1; transform: translateY(0); }
+
+    .story-block .chapter {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.2rem;
+      text-transform: uppercase;
+      color: #bbb;
+      margin-bottom: 0.6rem;
+    }
+    .story-block h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      color: var(--dark);
+      margin-bottom: 0.8rem;
+      line-height: 1.2;
+    }
+    .story-block p {
+      color: #777;
+      font-size: 1rem;
+      line-height: 1.8;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* ── PHOTO GRID ── */
+    .photo-grid {
+      display: grid;
+      gap: 1rem;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .photo-grid.visible { opacity: 1; transform: translateY(0); }
+
+    .photo-grid.single   { grid-template-columns: 1fr; }
+    .photo-grid.duo      { grid-template-columns: 1fr 1fr; }
+    .photo-grid.trio     { grid-template-columns: 1fr 1fr 1fr; }
+    .photo-grid.featured { grid-template-columns: 2fr 1fr; }
+    .photo-grid.featured .photo-card:first-child { grid-row: span 2; }
+
+    .photo-card {
+      position: relative;
+      border-radius: 1.2rem;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.10);
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+    .photo-card:hover {
+      transform: translateY(-4px) scale(1.01);
+      box-shadow: 0 12px 36px rgba(0,0,0,0.16);
+    }
+    .photo-card.tall { aspect-ratio: 3/4; }
+
+    .photo-card img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* placeholder */
+    .photo-placeholder {
+      width: 100%; height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: white;
+    }
+    .photo-placeholder .icon { font-size: 2.2rem; }
+
+    /* colorful placeholders */
+    .c1 { background: linear-gradient(135deg, #FF6B6B, #FF8E53); }
+    .c2 { background: linear-gradient(135deg, #FFD93D, #FF9A3C); }
+    .c3 { background: linear-gradient(135deg, #6BCB77, #4CAF50); }
+    .c4 { background: linear-gradient(135deg, #4D96FF, #2563EB); }
+    .c5 { background: linear-gradient(135deg, #FF6FC8, #C026D3); }
+    .c6 { background: linear-gradient(135deg, #A78BFA, #7C3AED); }
+    .c7 { background: linear-gradient(135deg, #34D399, #059669); }
+    .c8 { background: linear-gradient(135deg, #FB923C, #EA580C); }
+
+    /* caption overlay */
+    .photo-caption {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.65), transparent);
+      color: white;
+      padding: 1.5rem 1rem 0.8rem;
+      font-size: 0.85rem;
+      font-style: italic;
+      line-height: 1.4;
+      transform: translateY(100%);
+      transition: transform 0.3s ease;
+    }
+    .photo-card:hover .photo-caption { transform: translateY(0); }
+
+    /* color accent stripe */
+    .photo-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      z-index: 2;
+    }
+    .photo-card.accent-coral::before  { background: var(--coral); }
+    .photo-card.accent-yellow::before { background: var(--yellow); }
+    .photo-card.accent-mint::before   { background: var(--mint); }
+    .photo-card.accent-blue::before   { background: var(--blue); }
+    .photo-card.accent-pink::before   { background: var(--pink); }
+
+    /* ── CLOSING ── */
+    .closing {
+      text-align: center;
+      padding: 4rem 1.5rem 2rem;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .closing.visible { opacity: 1; transform: translateY(0); }
+
+    .closing-heart {
+      font-size: 4rem;
+      animation: heartbeat 1.5s ease-in-out infinite;
+      display: block;
+      margin-bottom: 1rem;
+    }
+    .closing h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      color: var(--dark);
+      margin-bottom: 1rem;
+    }
+    .closing p {
+      color: #888;
+      font-size: 1rem;
+      font-style: italic;
+      max-width: 400px;
+      margin: 0 auto 2rem;
+      line-height: 1.8;
+    }
+    .closing-tag {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--coral), var(--pink));
+      color: white;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 0.7rem 2rem;
+      border-radius: 999px;
+      letter-spacing: 0.05rem;
+    }
+
+    /* ── LIGHTBOX ── */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.9);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 90vh;
+      border-radius: 1rem;
+      object-fit: contain;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 1rem; right: 1.5rem;
+      color: white;
+      font-size: 2rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    @media (max-width: 600px) {
+      .photo-grid.trio     { grid-template-columns: 1fr 1fr; }
+      .photo-grid.featured { grid-template-columns: 1fr; }
+      .photo-grid.featured .photo-card:first-child { grid-row: span 1; }
+      .music-bar { font-size: 0.78rem; padding: 0.5rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- CONFETTI -->
+<div class="confetti-container" id="confetti"></div>
+
+<!-- HIDDEN YOUTUBE PLAYER -->
+<iframe id="yt-player"
+  src=""
+  allow="autoplay"
+  frameborder="0">
+</iframe>
+
+<!-- PANTALLA DE INICIO -->
+<div id="start-screen" style="
+  position: fixed; inset: 0; z-index: 9999;
+  background: linear-gradient(135deg, #FFF0F5, #FFF8E1, #F0FFF4);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; padding: 2rem;
+">
+  <div style="font-size:3.5rem; margin-bottom:1rem; animation: heartbeat 1.5s ease-in-out infinite;">💛</div>
+  <h2 style="font-family:'Playfair Display',serif; font-size:clamp(1.8rem,5vw,3rem); color:#2D2D2D; margin-bottom:0.8rem;">Para mi vida linda</h2>
+  <p style="color:#888; font-size:1rem; font-style:italic; max-width:380px; line-height:1.8; margin-bottom:2rem;">Toca para abrir tu regalo</p>
+  <button onclick="startAlbum()" style="
+    background: linear-gradient(135deg, #FF6B6B, #FF6FC8);
+    color: white; border: none; border-radius: 999px;
+    padding: 1rem 2.5rem; font-size: 1.1rem;
+    font-family: 'Nunito', sans-serif; font-weight: 700;
+    cursor: pointer; box-shadow: 0 8px 24px rgba(255,107,107,0.4);
+    transition: transform 0.2s;
+  " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    Abrir álbum
+  </button>
+</div>
+
+<!-- MUSIC BAR -->
+<div class="music-bar" id="musicBar" onclick="toggleMusic()">
+  <div class="music-icon">♪</div>
+  <span id="musicLabel">Reproduciendo música...</span>
+  <div class="music-wave" id="musicWave">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <span class="lightbox-close">✕</span>
+  <img src="" id="lightboxImg" alt="foto"/>
+</div>
+
+<!-- ══════════════════════════════════════ -->
+<!--                 HERO                  -->
+<!-- ══════════════════════════════════════ -->
+<section class="hero">
+  <div class="hearts-row">🧡💛💚💙💜</div>
+  <span class="hero-tag">San Valentín 2025</span>
+  <h1>Para <span>mi vida linda</span>,<br/>con todo mi amor</h1>
+  <div class="hero-message">
+    "Espero te guste, con mucho amor y cariño para recordar un poco el cómo llegamos aquí..."
+  </div>
+  <div class="scroll-hint">
+    <span>↓</span>
+    Desliza para ver nuestras fotos
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ -->
+<!--                ALBUM                  -->
+<!-- ══════════════════════════════════════ -->
+<main class="album">
+
+  <!-- BLOQUE 1 -->
+  <div class="story-block">
+    <p class="chapter">Capítulo 1</p>
+    <h2>El principio de todo 🌱</h2>
+    <p>Todo tiene un comienzo, y el nuestro fue especial. Aquí están los primeros momentos que guardo con mucho cariño.</p>
+  </div>
+
+  <div class="photo-grid featured">
+    <div class="photo-card tall accent-coral" onclick="openLightbox(this)">
+      <img src="1.jpg" alt="foto 1">
+      <div class="photo-caption">Uno de los primeros momentos románticos... siempre muy efusivo y amoroso.</div>
+    </div>
+    <div class="photo-card accent-yellow" onclick="openLightbox(this)">
+      <img src="2.jpg" alt="foto 2">
+      <div class="photo-caption">Era nuestro espacio para compartir, donde no había momento para reposar; cada minuto contaba.</div>
+    </div>
+    <div class="photo-card accent-mint" onclick="openLightbox(this)">
+      <img src="3.jpg" alt="foto 3">
+      <div class="photo-caption">Nuestro primer cumpleaños juntos, muy especial gracias a ti.</div>
+    </div>
+  </div>
+
+  <!-- BLOQUE 2 -->
+  <div class="story-block">
+    <p class="chapter">Capítulo 2</p>
+    <h2>Contigo en cada aventura 🗺️</h2>
+    <p>Cada salida, cada risa, cada lugar nuevo se vuelve mejor cuando estás tú.</p>
+  </div>
+
+  <div class="photo-grid duo">
+    <div class="photo-card accent-blue" onclick="openLightbox(this)">
+      <img src="4.jpg" alt="foto 4">
+      <div class="photo-caption">Un viaje a la playa muy entretenido... ¡con mi traje de baño espectacular! Jiji.</div>
+    </div>
+    <div class="photo-card accent-pink" onclick="openLightbox(this)">
+      <img src="5.jpg" alt="foto 5">
+      <div class="photo-caption">Un momento privado que me gustaría repetir más seguido...</div>
+    </div>
+  </div>
+
+  <div class="photo-grid single">
+    <div class="photo-card accent-coral" onclick="openLightbox(this)" style="aspect-ratio:16/7">
+      <img src="6.jpg" alt="foto 6">
+      <div class="photo-caption">El mejor viaje que hemos realizado, que nos mostró todo lo lindo que tenemos por conocer juntos.</div>
+    </div>
+  </div>
+
+  <!-- BLOQUE 3 -->
+  <div class="story-block">
+    <p class="chapter">Capítulo 3</p>
+    <h2>Los momentos pequeños 🌸</h2>
+    <p>No siempre son las grandes ocasiones. A veces son esos ratos tranquilos los que más recuerdo.</p>
+  </div>
+
+  <div class="photo-grid trio">
+    <div class="photo-card accent-yellow" onclick="openLightbox(this)">
+      <img src="7.jpg" alt="foto 7">
+      <div class="photo-caption">No sé si fue de las primeras salidas a Traki, pero sí tenía que incluir una de estas.</div>
+    </div>
+    <div class="photo-card accent-mint" onclick="openLightbox(this)">
+      <img src="8.jpg" alt="foto 8">
+      <div class="photo-caption">Momentos random por los cuales aprecio tanto tenerte a mi lado.</div>
+    </div>
+    <div class="photo-card accent-blue" onclick="openLightbox(this)">
+      <img src="9.jpg" alt="foto 9">
+      <div class="photo-caption">Una foto que me encanta porque demuestra otra de nuestras facetas.</div>
+    </div>
+  </div>
+
+  <!-- BLOQUE 4 -->
+  <div class="story-block">
+    <p class="chapter">Capítulo 4</p>
+    <h2>Risas que no tienen precio 😂💛</h2>
+    <p>Porque contigo hasta los momentos más tontos se vuelven los mejores recuerdos.</p>
+  </div>
+
+  <div class="photo-grid duo">
+    <div class="photo-card accent-pink" onclick="openLightbox(this)">
+      <img src="10.jpg" alt="foto 10">
+      <div class="photo-caption">La foto más increíble que tenemos... no sé de dónde sacabas energía para no estar dormido y, encima, pensar en tomar una foto.</div>
+    </div>
+    <div class="photo-card accent-coral" onclick="openLightbox(this)">
+      <img src="11.jpg" alt="foto 11">
+      <div class="photo-caption">Una selfie random que no podía dejar pasar.</div>
+    </div>
+  </div>
+
+  <!-- BLOQUE 5 -->
+  <div class="story-block">
+    <p class="chapter">Capítulo 5</p>
+    <h2>Hasta aquí hemos llegado 🚀</h2>
+    <p>Y todavía nos queda tanto por vivir juntos. Estas últimas fotos son mi favoritas de todas.</p>
+  </div>
+
+  <div class="photo-grid featured">
+    <div class="photo-card tall accent-mint" onclick="openLightbox(this)">
+      <img src="12.jpg" alt="foto 12">
+      <div class="photo-caption">Un viaje que marcó algo muy importante para nosotros... el primero de muchos.</div>
+    </div>
+    <div class="photo-card accent-yellow" onclick="openLightbox(this)">
+      <img src="13.jpg" alt="foto 13">
+      <div class="photo-caption">Esta foto me encanta, sales demasiado lindo y tu sonrisa es completamente genuina.</div>
+    </div>
+    <div class="photo-card accent-blue" onclick="openLightbox(this)">
+      <img src="14.jpg" alt="foto 14">
+      <div class="photo-caption">Todos los diciembres son especiales gracias a tu presencia en mi vida, pero esta foto me encanta porque salimos súper bellos y ni siquiera estábamos posando.</div>
+    </div>
+  </div>
+
+  <div class="photo-grid single">
+    <div class="photo-card accent-pink" onclick="openLightbox(this)" style="aspect-ratio:4/3">
+      <img src="15.jpg" alt="foto 15">
+      <div class="photo-caption">Gracias por ser parte de mi vida, por alegrarme los días, motivarme a ser mejor, apoyarme en todo... y por supuesto, nunca me cansaré de decirte: gracias por ser tú, mi vida.</div>
+    </div>
+  </div>
+
+  <!-- CIERRE -->
+  <div class="closing">
+    <span class="closing-heart">💛</span>
+    <h2>Te amo, mi vida linda</h2>
+    <p>"Gracias por cada momento, cada risa y cada recuerdo. Aquí está todo lo que hemos vivido... y lo que nos falta."</p>
+    <span class="closing-tag">Feliz San Valentín 🎉</span>
+  </div>
+
+</main>
+
+<script>
+  // ── INICIO CON CLIC ──
+  function startAlbum() {
+    const screen = document.getElementById('start-screen');
+    const iframe = document.getElementById('yt-player');
+    iframe.src = "https://www.youtube.com/embed/H4nwb_4D-Q4?autoplay=1&loop=1&playlist=H4nwb_4D-Q4&enablejsapi=1&controls=0";
+    screen.style.opacity = '0';
+    screen.style.transition = 'opacity 0.8s ease';
+    setTimeout(() => screen.style.display = 'none', 800);
+    playing = true;
+  }
+
+  // ── CONFETTI ──
+  const colors = ['#FF6B6B','#FFD93D','#6BCB77','#4D96FF','#FF6FC8','#A78BFA'];
+  const container = document.getElementById('confetti');
+  for (let i = 0; i < 40; i++) {
+    const el = document.createElement('div');
+    el.classList.add('confetti-piece');
+    el.style.cssText = `
+      left: ${Math.random()*100}%;
+      background: ${colors[Math.floor(Math.random()*colors.length)]};
+      width: ${6 + Math.random()*8}px;
+      height: ${6 + Math.random()*8}px;
+      animation-duration: ${4 + Math.random()*6}s;
+      animation-delay: ${Math.random()*5}s;
+    `;
+    container.appendChild(el);
+  }
+
+  // ── SCROLL REVEAL ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.story-block, .photo-grid, .closing').forEach(el => observer.observe(el));
+
+  // ── MUSIC TOGGLE ──
+  let playing = false;
+  const iframe = document.getElementById('yt-player');
+  const wave   = document.getElementById('musicWave');
+  const label  = document.getElementById('musicLabel');
+
+  function toggleMusic() {
+    if (!iframe.src) return;
+    if (playing) {
+      iframe.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
+      wave.classList.add('paused');
+      label.textContent = 'Pausado — clic para reproducir';
+    } else {
+      iframe.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}', '*');
+      wave.classList.remove('paused');
+      label.textContent = 'Reproduciendo música...';
+    }
+    playing = !playing;
+  }
+
+  // ── LIGHTBOX ──
+  function openLightbox(card) {
+    const img = card.querySelector('img');
+    if (!img) return; // solo abre si hay imagen real
+    document.getElementById('lightboxImg').src = img.src;
+    document.getElementById('lightbox').classList.add('open');
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+</script>
+</body>
+</html>
